@@ -1,0 +1,80 @@
+class AppStrings {
+  static const welcomeBack = "Welcome Back";
+  static const login = "Login";
+  static const username = "Username";
+  static const password = "Password";
+  static const loginToContinue = "Login to continue";
+  static const enterUsername = "Enter username";
+  static const enterPassword = "Enter password";
+  static const forgotPassword = "Forgot Password?";
+  static const newhere = "New here?";
+  static const register = "Register";
+  static const createAccount = "Create Account";
+  static const next = "Next";
+  static const createStrongPassword = "Create a strong password";
+  static const chooseUsername = "Choose a username";
+  static const personalInfo = "Personal Info";
+  static const credentials = "Credentials";
+  static const verify = "Verify";
+  static const verifyOtp = "Verify OTP";
+  static const enterOtpMessage = "Enter the 6-digit code sent to your phone";
+  static const resendOtp = "Resend OTP";
+  static const resendOtpIn = "Resend OTP in";
+  static const alreadyHaveAccount = "Already have an account? ";
+  static const accountCreated = "Account created";
+  static const accountCreatedSubtitle = "You are ready to log in now.";
+  static const otpSentSuccess = "OTP sent successfully";
+  static const studentName = "Student Name";
+  static const fullName = "Full name";
+  static const phoneNumber = "Phone Number";
+  static const phoneHint = "+91 xxxxxxxxxxx";
+  static const studentEmail = "Student Email";
+  static const studentEmailHint = "student@college.edu";
+  static const dateOfBirth = "Date of Birth";
+  static const dobHint = "dd-mm-yyyy";
+
+  static const studentNameRequired = "Student name is required";
+  static const validFullName = "Enter a valid full name";
+  static const phoneRequired = "Phone number is required";
+  static const validPhone = "Enter a valid phone number";
+  static const emailRequired = "Email is required";
+  static const validEmail = "Enter a valid email address";
+  static const dobRequired = "Date of birth is required";
+  static const dobFormat = "Use format dd-mm-yyyy";
+  static const dobFuture = "Date of birth cannot be in the future";
+  static const usernameRequired = "Username is required";
+  static const usernameLength = "Username must be at least 4 characters";
+  static const usernameAllowed = "Use letters, numbers, or underscore only";
+  static const passwordRequired = "Password is required";
+  static const passwordLength = "Password must be at least 6 characters";
+  static const passwordUppercase = "Include at least one uppercase letter";
+  static const passwordNumber = "Include at least one number";
+  static const otpIncomplete = "Enter the complete 6-digit OTP";
+  static const forgotPasswordTitle = "Forgot Password";
+  static const resetPasswordTitle = "Reset your password";
+  static const resetPasswordSubtitle =
+      "Enter your registered email or phone number.\nWe'll send you an OTP to verify.";
+  static const setNewPassword = "Set New Password";
+  static const setNewPasswordSubtitle =
+      "Create a strong password for your account.";
+  static const newPassword = "New Password";
+  static const confirmPassword = "Confirm Password";
+  static const confirmPasswordRequired = "Please confirm your password";
+  static const passwordsDoNotMatch = "Passwords do not match";
+  static const passwordUpdated = "Password updated";
+  static const passwordUpdatedSubtitle = "Login with your new password now.";
+  static const resetPassword = "Reset Password";
+  static const rememberPassword = "Remember your password? ";
+  static const phoneStep = "Phone";
+  static const newPasswordStep = "New Password";
+  static const passwordRequirementLength = "At least 6 characters";
+  static const passwordRequirementNumber = "Contains a number";
+  static const passwordRequirementUppercase = "Contains uppercase";
+  static const fillAllFields = "Please fill all fields";
+  static const noInternetConnection = "No internet connection";
+  static const somethingWentWrong = "Something went wrong";
+  static const otpScreenPending =
+      "OTP screen will be enabled when auth flow is separated further.";
+  static const mockOtpInvalid =
+      "Invalid OTP. Use 123456 until backend is connected";
+}
