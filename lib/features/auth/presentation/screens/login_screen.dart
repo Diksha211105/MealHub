@@ -57,37 +57,41 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       }
     });
 
-    final mediaQuery = MediaQuery.of(context);
-
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: AppColors.primaryTopDownGradient,
-        ),
+        decoration: const BoxDecoration(gradient: AppColors.primaryGradient),
         child: SafeArea(
-          child: Stack(
-            children: [
-              SingleChildScrollView(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final topSpacing = (constraints.maxHeight * 0.24).clamp(
+                150.0,
+                220.0,
+              );
+
+              return SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
-                child: Column(
-                  children: [
-                    SizedBox(height: mediaQuery.size.height * 0.30),
-                    LoginCard(
-                      usernameController: usernameController,
-                      passwordController: passwordController,
-                      onUsernameChanged: notifier.updateUsername,
-                      onPasswordChanged: notifier.updatePassword,
-                      isPasswordVisible: state.isPasswordVisible,
-                      onTogglePassword: notifier.togglePasswordVisibility,
-                      onLogin: () {
-                        notifier.login();
-                      },
-                      isLoading: state.isLoading,
-                    ),
-                  ],
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Column(
+                    children: [
+                      SizedBox(height: topSpacing),
+                      LoginCard(
+                        usernameController: usernameController,
+                        passwordController: passwordController,
+                        onUsernameChanged: notifier.updateUsername,
+                        onPasswordChanged: notifier.updatePassword,
+                        isPasswordVisible: state.isPasswordVisible,
+                        onTogglePassword: notifier.togglePasswordVisibility,
+                        onLogin: () {
+                          notifier.login();
+                        },
+                        isLoading: state.isLoading,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              );
+            },
           ),
         ),
       ),

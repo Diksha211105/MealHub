@@ -13,6 +13,7 @@ class AppAssets {
   static const moonIcon = 'assets/icons/moon-moon-svgrepo-com 1.png';
   static const starIcon = 'assets/icons/Vector (4).png';
   static const sunIcon = 'assets/icons/sun-svgrepo-com 1.png';
+  static const vegIcon = 'assets/icons/leaf.png';
   static const thaliImage = 'assets/icons/thali image.png';
   static const profileIcon =
       'assets/icons/user-avatar-profile-person-people-svgrepo-com (1) 1.png';

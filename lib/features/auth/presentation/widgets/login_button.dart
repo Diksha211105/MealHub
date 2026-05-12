@@ -16,9 +16,9 @@ class LoginButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: isLoading ? null : onPressed, // 🔥 prevent multiple taps
+      onTap: isLoading ? null : onPressed,
       child: Container(
-        height: 56,
+        height: 65,
         decoration: BoxDecoration(
           gradient: AppColors.primaryGradient,
           borderRadius: BorderRadius.circular(16),
@@ -33,7 +33,7 @@ class LoginButton extends StatelessWidget {
                   style: GoogleFonts.poppins(
                     color: AppColors.whiteTextColor,
                     fontSize: 20,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
         ),

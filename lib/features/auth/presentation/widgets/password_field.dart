@@ -22,7 +22,7 @@ class PasswordField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 60,
+      height: 63,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.borderColor),
@@ -32,10 +32,13 @@ class PasswordField extends StatelessWidget {
         obscureText: !isVisible,
         onChanged: onChanged,
         textAlignVertical: TextAlignVertical.center,
-        style: AppTheme.authBody(color: AppColors.blackTextColor),
+        style: AppTheme.authBody(
+          color: AppColors.blackTextColor,
+          size: 16,
+        ),
         decoration: InputDecoration(
           hintText: AppStrings.enterPassword,
-          hintStyle: AppTheme.authBody(color: AppColors.greyText),
+          hintStyle: AppTheme.authBody(color: AppColors.greyText, size: 16),
           border: InputBorder.none,
           contentPadding: EdgeInsets.zero,
           prefixIcon: Padding(
@@ -48,7 +51,7 @@ class PasswordField extends StatelessWidget {
           ),
           prefixIconConstraints: const BoxConstraints(
             minWidth: 60,
-            minHeight: 60,
+            minHeight: 63,
           ),
           suffixIcon: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -65,7 +68,7 @@ class PasswordField extends StatelessWidget {
           ),
           suffixIconConstraints: const BoxConstraints(
             minWidth: 48,
-            minHeight: 60,
+            minHeight: 63,
           ),
         ),
       ),

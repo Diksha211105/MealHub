@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -135,10 +136,16 @@ class AuthNotifier extends Notifier<AuthState> {
 
   /// 🔥 production-level error mapping
   String _mapError(Object e) {
-    final message = e.toString().replaceAll('Exception: ', '').trim();
-    if (message.contains('SocketException')) {
+    if (e is SocketException) {
       return AppStrings.noInternetConnection;
     }
+
+    final rawMessage = e.toString().trim();
+    if (rawMessage.contains('SocketException')) {
+      return AppStrings.noInternetConnection;
+    }
+
+    final message = rawMessage.replaceAll('Exception: ', '');
     return message.isEmpty ? AppStrings.somethingWentWrong : message;
   }
 
@@ -564,10 +571,16 @@ class RegisterNotifier extends Notifier<RegisterState> {
   }
 
   String _mapError(Object e) {
-    final message = e.toString().replaceAll('Exception: ', '').trim();
-    if (message.contains('SocketException')) {
+    if (e is SocketException) {
       return AppStrings.noInternetConnection;
     }
+
+    final rawMessage = e.toString().trim();
+    if (rawMessage.contains('SocketException')) {
+      return AppStrings.noInternetConnection;
+    }
+
+    final message = rawMessage.replaceAll('Exception: ', '');
     return message.isEmpty ? AppStrings.somethingWentWrong : message;
   }
 }

@@ -5,36 +5,47 @@ import '../../../../core/network/dio_client.dart';
 import '../models/auth_response_model.dart';
 
 class AuthRemoteDataSource {
-  static const _placeholderBaseUrl = 'https://your-api.com/api';
-
   final DioClient client;
 
   AuthRemoteDataSource(this.client);
 
   Future<AuthResponseModel> login(String username, String password) async {
-    if (client.dio.options.baseUrl == _placeholderBaseUrl) {
-      return const AuthResponseModel(
-        token: 'mock-auth-token',
-        userId: 'mock-user-id',
-      );
-    }
-
     try {
+      final identifier = username.trim();
+      final requestData = <String, dynamic>{
+        'password': password,
+      };
+
+      if (identifier.contains('@')) {
+        requestData['email'] = identifier;
+      } else {
+        requestData['username'] = identifier;
+      }
+
       final response = await client.dio.post(
         ApiEndpoints.login,
-        data: {'username': username, 'password': password},
+        data: requestData,
       );
 
       if (response.data == null) {
         throw Exception('Invalid response from server');
       }
 
-      return AuthResponseModel.fromJson(_asMap(response.data));
+      final authResponse = AuthResponseModel.fromJson(_asMap(response.data));
+      if (authResponse.token.isEmpty) {
+        throw Exception('Login response did not include a token');
+      }
+
+      return authResponse;
     } on DioException catch (e) {
       if (e.response != null) {
         final responseData = e.response?.data;
         final message = responseData is Map
-            ? (responseData['message'] ?? 'Server error occurred').toString()
+            ? (responseData['detail'] ??
+                      responseData['message'] ??
+                      responseData['error'] ??
+                      'Server error occurred')
+                  .toString()
             : 'Server error occurred';
         throw Exception(message);
       }

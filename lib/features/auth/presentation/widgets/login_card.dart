@@ -34,7 +34,8 @@ class LoginCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(33, 40, 33, 30),
       decoration: const BoxDecoration(
         color: AppColors.cardColor,
         borderRadius: BorderRadius.only(
@@ -45,33 +46,34 @@ class LoginCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(height: MediaQuery.of(context).size.height * 0.03),
-
           Text(
             AppStrings.welcomeBack,
             style: AppTheme.authHeader(
               color: AppColors.blackTextColor,
-              size: 32,
+              size: 30,
             ),
           ),
 
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
 
           Text(
             AppStrings.loginToContinue,
             style: AppTheme.authBody(
-              size: 16,
+              size: 18,
               color: AppColors.greyText,
             ),
           ),
 
-          const SizedBox(height: 24),
+          const SizedBox(height: 42),
 
           Text(
             AppStrings.username,
-            style: AppTheme.authLabel(color: AppColors.blackTextColor),
+            style: AppTheme.authLabel(
+              color: AppColors.blackTextColor,
+              size: 16,
+            ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
 
           InputField(
             controller: usernameController,
@@ -80,13 +82,16 @@ class LoginCard extends StatelessWidget {
             onChanged: onUsernameChanged,
           ),
 
-          const SizedBox(height: 24),
+          const SizedBox(height: 30),
 
           Text(
             AppStrings.password,
-            style: AppTheme.authLabel(color: AppColors.blackTextColor),
+            style: AppTheme.authLabel(
+              color: AppColors.blackTextColor,
+              size: 16,
+            ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
 
           PasswordField(
             controller: passwordController,
@@ -95,29 +100,11 @@ class LoginCard extends StatelessWidget {
             onChanged: onPasswordChanged,
           ),
 
-          const SizedBox(height: 16),
-
-          Align(
-            alignment: Alignment.centerRight,
-            child: GestureDetector(
-              onTap: () {
-                context.push(RouteNames.forgotPassword);
-              },
-              child: Text(
-                AppStrings.forgotPassword,
-                style: AppTheme.authBody(
-                  weight: FontWeight.w500,
-                  color: AppColors.orangeText,
-                ),
-              ),
-            ),
-          ),
-
-          const SizedBox(height: 24),
+          const SizedBox(height: 65),
 
           LoginButton(onPressed: onLogin, isLoading: isLoading),
 
-          const SizedBox(height: 14),
+          const SizedBox(height: 54),
 
           Center(
             child: GestureDetector(
@@ -127,13 +114,18 @@ class LoginCard extends StatelessWidget {
               child: RichText(
                 text: TextSpan(
                   text: AppStrings.newhere,
-                  style: AppTheme.authBody(color: AppColors.greyText),
+                  style: AppTheme.authBody(
+                    color: AppColors.greyText,
+                    size: 18,
+                    weight: FontWeight.w500,
+                  ),
                   children: [
                     TextSpan(
-                      text: AppStrings.register,
+                      text: ' ${AppStrings.register}',
                       style: AppTheme.authBody(
                         weight: FontWeight.w600,
                         color: AppColors.orangeText,
+                        size: 18,
                       ),
                     ),
                   ],
@@ -141,6 +133,7 @@ class LoginCard extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 6),
         ],
       ),
     );

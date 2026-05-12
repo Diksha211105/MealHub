@@ -46,9 +46,10 @@ class AppTheme {
 
   static TextStyle authLabel({
     Color color = AppColors.authTextPrimary,
+    double size = 14,
   }) {
     return GoogleFonts.poppins(
-      fontSize: 14,
+      fontSize: size,
       fontWeight: FontWeight.w600,
       color: color,
     );
