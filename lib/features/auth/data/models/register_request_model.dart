@@ -28,4 +28,39 @@ class RegisterRequestModel {
       'otp': otp,
     };
   }
+
+  Map<String, dynamic> toApiForm() {
+    final data = <String, dynamic>{
+      'name': fullName,
+      'phone_no': phone,
+      'email': email,
+      'dob': dob,
+      'username': username,
+      'password': password,
+    };
+
+    if (otp.trim().isNotEmpty) {
+      data['otp'] = otp;
+    }
+
+    return data;
+  }
+
+  static Map<String, dynamic> toOtpRequestForm({
+    required String fullName,
+    required String phone,
+    required String email,
+    required String dob,
+    required String username,
+    required String password,
+  }) {
+    return {
+      'name': fullName,
+      'phone_no': phone,
+      'email': email,
+      'dob': dob,
+      'username': username,
+      'password': password,
+    };
+  }
 }

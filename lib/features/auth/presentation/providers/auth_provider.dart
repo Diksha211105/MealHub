@@ -9,7 +9,7 @@ import 'package:mealhub/core/services/local_storage.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../data/datasources/auth_remote_datasource.dart';
 import '../../data/datasources/register_datasource.dart';
-import '../../data/datasources/register_mock_datasource.dart';
+import '../../data/datasources/register_remote_datasource.dart';
 import '../../data/repositories/auth_repository_impl.dart';
 import '../../domain/usecases/login_user.dart';
 import '../../domain/usecases/register_user.dart';
@@ -68,7 +68,7 @@ final remoteDataSourceProvider = Provider<AuthRemoteDataSource>(
 );
 
 final registerDataSourceProvider = Provider<RegisterDataSource>(
-  (ref) => RegisterMockDataSource(),
+  (ref) => RegisterRemoteDataSource(ref.read(dioProvider)),
 );
 
 final repositoryProvider = Provider<AuthRepositoryImpl>(
@@ -528,8 +528,12 @@ class RegisterNotifier extends Notifier<RegisterState> {
 
     try {
       await _registerUser.requestOtp(
+        fullName: state.fullName.trim(),
         phone: state.phone.trim(),
         email: state.email.trim(),
+        dob: state.dob.trim(),
+        username: state.username.trim(),
+        password: state.password,
       );
 
       final nextState = state.copyWith(

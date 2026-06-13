@@ -35,7 +35,7 @@ class LoginCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(33, 40, 33, 30),
+      padding: const EdgeInsets.fromLTRB(33, 32, 33, 20),
       decoration: const BoxDecoration(
         color: AppColors.cardColor,
         borderRadius: BorderRadius.only(
@@ -44,96 +44,109 @@ class LoginCard extends StatelessWidget {
         ),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            AppStrings.welcomeBack,
-            style: AppTheme.authHeader(
-              color: AppColors.blackTextColor,
-              size: 30,
-            ),
-          ),
-
-          const SizedBox(height: 10),
-
-          Text(
-            AppStrings.loginToContinue,
-            style: AppTheme.authBody(
-              size: 18,
-              color: AppColors.greyText,
-            ),
-          ),
-
-          const SizedBox(height: 42),
-
-          Text(
-            AppStrings.username,
-            style: AppTheme.authLabel(
-              color: AppColors.blackTextColor,
-              size: 16,
-            ),
-          ),
-          const SizedBox(height: 8),
-
-          InputField(
-            controller: usernameController,
-            hint: AppStrings.enterUsername,
-            icon: AppAssets.personIcon,
-            onChanged: onUsernameChanged,
-          ),
-
-          const SizedBox(height: 30),
-
-          Text(
-            AppStrings.password,
-            style: AppTheme.authLabel(
-              color: AppColors.blackTextColor,
-              size: 16,
-            ),
-          ),
-          const SizedBox(height: 8),
-
-          PasswordField(
-            controller: passwordController,
-            isVisible: isPasswordVisible,
-            onToggle: onTogglePassword,
-            onChanged: onPasswordChanged,
-          ),
-
-          const SizedBox(height: 65),
-
-          LoginButton(onPressed: onLogin, isLoading: isLoading),
-
-          const SizedBox(height: 54),
-
-          Center(
-            child: GestureDetector(
-              onTap: () {
-                context.push(RouteNames.register);
-              },
-              child: RichText(
-                text: TextSpan(
-                  text: AppStrings.newhere,
-                  style: AppTheme.authBody(
-                    color: AppColors.greyText,
-                    size: 18,
-                    weight: FontWeight.w500,
-                  ),
-                  children: [
-                    TextSpan(
-                      text: ' ${AppStrings.register}',
-                      style: AppTheme.authBody(
-                        weight: FontWeight.w600,
-                        color: AppColors.orangeText,
-                        size: 18,
-                      ),
-                    ),
-                  ],
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                AppStrings.welcomeBack,
+                style: AppTheme.authHeader(
+                  color: AppColors.blackTextColor,
+                  size: 28,
                 ),
               ),
-            ),
+              const SizedBox(height: 8),
+              Text(
+                AppStrings.loginToContinue,
+                style: AppTheme.authBody(
+                  size: 18,
+                  color: AppColors.greyText,
+                ),
+              ),
+              const SizedBox(height: 28),
+              Text(
+                AppStrings.username,
+                style: AppTheme.authLabel(
+                  color: AppColors.blackTextColor,
+                  size: 16,
+                ),
+              ),
+              const SizedBox(height: 8),
+              InputField(
+                controller: usernameController,
+                hint: AppStrings.enterUsername,
+                icon: AppAssets.personIcon,
+                onChanged: onUsernameChanged,
+              ),
+              const SizedBox(height: 22),
+              Text(
+                AppStrings.password,
+                style: AppTheme.authLabel(
+                  color: AppColors.blackTextColor,
+                  size: 16,
+                ),
+              ),
+              const SizedBox(height: 8),
+              PasswordField(
+                controller: passwordController,
+                isVisible: isPasswordVisible,
+                onToggle: onTogglePassword,
+                onChanged: onPasswordChanged,
+              ),
+              const SizedBox(height: 12),
+              Align(
+                alignment: Alignment.centerRight,
+                child: GestureDetector(
+                  onTap: () {
+                    context.push(RouteNames.forgotPassword);
+                  },
+                  child: Text(
+                    AppStrings.forgotPassword,
+                    style: AppTheme.authBody(
+                      color: AppColors.orangeText,
+                      size: 16,
+                      weight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 6),
+          Column(
+            children: [
+              LoginButton(onPressed: onLogin, isLoading: isLoading),
+              const SizedBox(height: 28),
+              Center(
+                child: GestureDetector(
+                  onTap: () {
+                    context.push(RouteNames.register);
+                  },
+                  child: RichText(
+                    text: TextSpan(
+                      text: AppStrings.newhere,
+                      style: AppTheme.authBody(
+                        color: AppColors.greyText,
+                        size: 18,
+                        weight: FontWeight.w500,
+                      ),
+                      children: [
+                        TextSpan(
+                          text: ' ${AppStrings.register}',
+                          style: AppTheme.authBody(
+                            weight: FontWeight.w600,
+                            color: AppColors.orangeText,
+                            size: 18,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 2),
+            ],
+          ),
         ],
       ),
     );

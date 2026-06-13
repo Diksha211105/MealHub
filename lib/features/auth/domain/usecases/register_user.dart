@@ -8,8 +8,12 @@ class RegisterUser {
   Future<void> requestOtp({
     required String phone,
     required String email,
+    required String username,
+    required String password,
+    required String dob,
+    required String fullName,
   }) {
-    return repository.requestRegisterOtp(phone: phone, email: email);
+    return repository.requestRegisterOtp(phone: phone, email: email, username: username, password: password, dob: dob, fullName: fullName);
   }
 
   Future<void> register({

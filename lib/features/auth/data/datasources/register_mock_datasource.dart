@@ -11,10 +11,14 @@ class RegisterMockDataSource implements RegisterDataSource {
   Future<void> requestRegisterOtp({
     required String phone,
     required String email,
+    required String username,
+    required String password,
+    required String dob,
+    required String fullName,
   }) async {
     await Future<void>.delayed(_mockNetworkDelay);
 
-    if (phone.trim().isEmpty || email.trim().isEmpty) {
+    if (phone.trim().isEmpty || email.trim().isEmpty || username.trim().isEmpty) {
       throw Exception('Phone and email are required to send OTP');
     }
   }

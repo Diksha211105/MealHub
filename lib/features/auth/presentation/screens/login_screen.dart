@@ -68,28 +68,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 220.0,
               );
 
-              return SingleChildScrollView(
+              return CustomScrollView(
                 physics: const BouncingScrollPhysics(),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                  child: Column(
-                    children: [
-                      SizedBox(height: topSpacing),
-                      LoginCard(
-                        usernameController: usernameController,
-                        passwordController: passwordController,
-                        onUsernameChanged: notifier.updateUsername,
-                        onPasswordChanged: notifier.updatePassword,
-                        isPasswordVisible: state.isPasswordVisible,
-                        onTogglePassword: notifier.togglePasswordVisibility,
-                        onLogin: () {
-                          notifier.login();
-                        },
-                        isLoading: state.isLoading,
-                      ),
-                    ],
+                slivers: [
+                  SliverToBoxAdapter(child: SizedBox(height: topSpacing)),
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: LoginCard(
+                      usernameController: usernameController,
+                      passwordController: passwordController,
+                      onUsernameChanged: notifier.updateUsername,
+                      onPasswordChanged: notifier.updatePassword,
+                      isPasswordVisible: state.isPasswordVisible,
+                      onTogglePassword: notifier.togglePasswordVisibility,
+                      onLogin: () {
+                        notifier.login();
+                      },
+                      isLoading: state.isLoading,
+                    ),
                   ),
-                ),
+                ],
               );
             },
           ),

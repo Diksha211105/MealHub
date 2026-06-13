@@ -4,6 +4,10 @@ import '../constants/app_config.dart';
 import '../services/local_storage.dart';
 
 class DioClient {
+  static const _connectTimeout = Duration(seconds: 60);
+  static const _sendTimeout = Duration(seconds: 60);
+  static const _receiveTimeout = Duration(seconds: 90);
+
   final Dio dio;
   final LocalStorage localStorage;
 
@@ -11,8 +15,9 @@ class DioClient {
     : dio = Dio(
         BaseOptions(
           baseUrl: AppConfig.apiBaseUrl,
-          connectTimeout: const Duration(seconds: 30),
-          receiveTimeout: const Duration(seconds: 30),
+          connectTimeout: _connectTimeout,
+          sendTimeout: _sendTimeout,
+          receiveTimeout: _receiveTimeout,
         ),
       ) {
     dio.interceptors.add(
@@ -25,7 +30,8 @@ class DioClient {
           }
 
           debugPrint('API REQUEST [${options.method}] ${options.uri}');
-          debugPrint('API REQUEST BODY: ${options.data}');
+          debugPrint('API REQUEST HEADERS: ${options.headers}');
+          debugPrint('API REQUEST BODY: ${_describeData(options.data)}');
 
           return handler.next(options);
         },
@@ -40,6 +46,7 @@ class DioClient {
           debugPrint(
             'API ERROR [${error.response?.statusCode ?? 'NO_STATUS'}] ${error.requestOptions.uri}',
           );
+          debugPrint('API ERROR TYPE: ${error.type}');
           debugPrint(
             'API ERROR BODY: ${error.response?.data ?? error.message}',
           );
@@ -47,5 +54,31 @@ class DioClient {
         },
       ),
     );
+  }
+
+  static Object? _describeData(Object? data) {
+    if (data is! FormData) {
+      return data;
+    }
+
+    final fields = <String, dynamic>{};
+    for (final field in data.fields) {
+      fields[field.key] = field.value;
+    }
+
+    final files = data.files
+        .map(
+          (file) => {
+            'field': file.key,
+            'filename': file.value.filename,
+            'contentType': file.value.contentType?.toString(),
+          },
+        )
+        .toList();
+
+    return {
+      'fields': fields,
+      'files': files,
+    };
   }
 }

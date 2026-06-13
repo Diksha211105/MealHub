@@ -4,9 +4,14 @@ import 'package:mealhub/core/constants/app_strings.dart';
 import 'package:mealhub/core/theme/app_theme.dart';
 
 class RegisterStepper extends StatelessWidget {
-  const RegisterStepper({super.key, required this.currentStep});
+  const RegisterStepper({
+    super.key,
+    required this.currentStep,
+    this.showVerifyStep = true,
+  });
 
   final int currentStep;
+  final bool showVerifyStep;
 
   @override
   Widget build(BuildContext context) {
@@ -31,15 +36,20 @@ class RegisterStepper extends StatelessWidget {
               currentStep: currentStep,
             ),
           ),
-          Flexible(flex: 3, child: _RegisterStepDivider(isActive: currentStep >= 3)),
-          Expanded(
-            flex: 4,
-            child: _RegisterStepItem(
-              stepNumber: 3,
-              title: AppStrings.verify,
-              currentStep: currentStep,
+          if (showVerifyStep) ...[
+            Flexible(
+              flex: 3,
+              child: _RegisterStepDivider(isActive: currentStep >= 3),
             ),
-          ),
+            Expanded(
+              flex: 4,
+              child: _RegisterStepItem(
+                stepNumber: 3,
+                title: AppStrings.verify,
+                currentStep: currentStep,
+              ),
+            ),
+          ],
         ],
       ),
     );

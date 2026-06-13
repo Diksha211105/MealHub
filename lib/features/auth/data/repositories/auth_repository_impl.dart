@@ -32,9 +32,14 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> requestRegisterOtp({
     required String phone,
     required String email,
+    required String username,
+    required String password,
+    required String dob,
+    required String fullName,
+    
   }) async {
     try {
-      await registerDataSource.requestRegisterOtp(phone: phone, email: email);
+      await registerDataSource.requestRegisterOtp(phone: phone, email: email,username: username,password: password, dob: dob, fullName: fullName);
     } catch (e) {
       throw Exception(e.toString().replaceAll('Exception: ', ''));
     }
